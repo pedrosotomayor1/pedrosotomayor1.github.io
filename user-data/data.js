@@ -1,6 +1,6 @@
 export const bio = [
   "I am a Research Fellow (Pre-Doc) at Stanford University (GSB). \
-  My primary fields are Market Design and Industrial Organization, with a strong interest in Computing Power & Data Markets, and Public Economics.",
+  My primary fields are Market Design and Industrial Organization.",
   "I obtained a M.Sc. in Applied Economics from <a href='https://uchile.cl/' target='_blank'>Universidad de Chile</a>, and a B.Sc. in Engineering from <a href='https://uchile.cl/' target='_blank'>Universidad de Chile</a> together with a M.Sc. in Engineering from <a href='https://www.centralesupelec.fr/' target='_blank'>CentraleSupelec, Universite Paris-Saclay</a>.",
   "You can contact me at psotomayor@stanford.edu.",
 ];
@@ -14,13 +14,14 @@ export const events = [
 ];
 
 
-// Publications: category, authors, year, title, status, description, links, tags. Optional citation: { heading, refs, bibtex }.
+// Publications: category, authors, year, title, status, description, links, tags. Optional pdf: file the title links to. Optional citation: { heading, refs, bibtex }.
 export const publications = [
   {
     category: "Working Papers",
     authors: ["Juan F. Escobar", "Pedro A. Sotomayor"],
     year: "2026",
     title: "Resource allocation with privately known externalities",
+    pdf: "./paper_arxiv_final_version.pdf",
     status: "Working Paper",
     description:
       "We study how to allocate scarce resources such as GPU computing power when both private values and social externalities are privately known. The paper characterizes the welfare-maximizing mechanism, shows why first-best is unattainable, and proves that an optimal price-based rule acts as a generalized Pigouvian subsidy. We show that the optimal design necessitates a participation distortion where low social-value agents are allowed to acquire the resource. ",

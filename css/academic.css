@@ -193,6 +193,10 @@ a:hover {
   color: #000;
 }
 
+.home-actions .btn-cv {
+  margin: 0.35rem 0.5rem;
+}
+
 .btn-cv:hover {
   text-decoration: none;
   background: #000;
@@ -450,6 +454,16 @@ a:hover {
   font-weight: 700;
   color: #333;
   text-decoration: none;
+}
+
+.pub-entry__title-link,
+.pub-entry__title-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pub-entry__title-link:hover {
+  text-decoration: underline;
 }
 
 .pub-entry__status {

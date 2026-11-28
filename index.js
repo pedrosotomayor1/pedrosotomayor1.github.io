@@ -20,7 +20,7 @@ function populateBio(items, id) {
 function renderPublicationEntries(container, items) {
   if (!container || !items.length) return;
   items.forEach((item) => {
-    const { authors, year, title, status, description, links, tags, citation } = item;
+    const { authors, year, title, status, description, links, tags, citation, pdf } = item;
     const entry = document.createElement("article");
     entry.className = "pub-entry";
 
@@ -42,7 +42,19 @@ function renderPublicationEntries(container, items) {
     titleWrap.className = "pub-entry__title-wrap";
     const titleSpan = document.createElement("span");
     titleSpan.className = "pub-entry__title";
-    titleSpan.textContent = title + (status ? " " : ".");
+    if (pdf) {
+      // Title opens the paper in a new tab
+      const titleLink = document.createElement("a");
+      titleLink.href = pdf;
+      titleLink.target = "_blank";
+      titleLink.rel = "noopener";
+      titleLink.className = "pub-entry__title-link";
+      titleLink.textContent = title;
+      titleSpan.appendChild(titleLink);
+      titleSpan.appendChild(document.createTextNode(status ? " " : "."));
+    } else {
+      titleSpan.textContent = title + (status ? " " : ".");
+    }
     titleWrap.appendChild(titleSpan);
     if (status) {
       const statusSpan = document.createElement("span");
@@ -382,5 +394,6 @@ document.querySelectorAll("[data-tab]").forEach((el) => {
     const panel = document.getElementById(`panel-${tab}`);
     if (link) link.classList.add("active");
     if (panel) panel.classList.add("active");
+    window.scrollTo(0, 0);
   });
 });
