@@ -73,48 +73,48 @@ export const researchExperience = [
 export const teachingIntro =
   "I have worked as a Teaching Assistant at Universidad de Chile in the following courses:";
 
-// Teaching: course, level (Graduate / MBA / Undergraduate), professor, terms.
+// Teaching: course, professor (shown as "Teaching Assistant for ..."), terms. level is kept for reference and not shown.
 export const teaching = [
   {
     course: "Graduate Microeconomics",
     level: "Graduate",
-    professor: "Juan Escobar",
+    professor: "Professor Juan Escobar",
     terms: "Spring 2024/2025, Spring 2025/2026",
   },
   {
     course: "Graduate Econometrics",
     level: "Graduate",
-    professor: "Alejandro Corvalan",
+    professor: "Professor Alejandro Corvalan",
     terms: "Spring 2024/2025",
   },
   {
     course: "Graduate Macroeconomics",
     level: "Graduate",
-    professor: "J. Ledezma and C. Lizama",
+    professor: "Professors J. Ledezma and C. Lizama",
     terms: "Spring 2023/2024, Fall 2024/2025",
   },
   {
     course: "Economics for MBA Students",
     level: "MBA",
-    professor: "Juan Escobar",
+    professor: "Professor Juan Escobar",
     terms: "Spring 2024/2025",
   },
   {
     course: "Game Theory",
     level: "Graduate",
-    professor: "Juan Escobar",
+    professor: "Professor Juan Escobar",
     terms: "Fall 2024/2025",
   },
   {
     course: "Macroeconomics",
     level: "Undergraduate",
-    professor: "Raphael Bergoeing",
+    professor: "Professor Raphael Bergoeing",
     terms: "Fall 2023/2024",
   },
   {
     course: "Economics",
     level: "Undergraduate",
-    professor: "Juan Escobar",
+    professor: "Professor Juan Escobar",
     terms: "Fall 2023/2024",
   },
 ];

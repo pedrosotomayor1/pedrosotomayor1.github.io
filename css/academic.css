@@ -356,78 +356,38 @@ a:hover {
 .teaching-intro {
   font-size: 1rem;
   color: #333;
-  margin: 0 0 1.5rem;
+  margin: 0 0 2rem;
   line-height: 1.55;
 }
 
-.teaching-table {
-  width: 100%;
-  border-collapse: collapse;
+.teaching-entry {
+  margin: 0 0 1.9rem;
+}
+
+.teaching-entry:last-child {
+  margin-bottom: 0;
+}
+
+.teaching-entry__course {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 0.3rem;
+  line-height: 1.35;
+}
+
+.teaching-entry__professor {
   font-size: 1rem;
   color: #333;
+  margin: 0 0 0.15rem;
+  line-height: 1.5;
 }
 
-.teaching-table th {
-  text-align: left;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0 1.5rem 0.6rem 0;
-  border-bottom: 2px solid #000;
-}
-
-.teaching-table td {
-  padding: 0.85rem 1.5rem 0.85rem 0;
-  border-bottom: 1px solid #ddd;
-  vertical-align: top;
-  line-height: 1.45;
-}
-
-.teaching-table th:last-child,
-.teaching-table td:last-child {
-  padding-right: 0;
-}
-
-.teaching-table__course {
-  display: block;
-  font-weight: 700;
-}
-
-.teaching-table__level {
-  display: block;
-  font-size: 0.85rem;
+.teaching-entry__terms {
+  font-size: 0.95rem;
   color: #666;
-}
-
-/* Phones: each course becomes a small stacked block */
-@media (max-width: 640px) {
-  .teaching-table thead {
-    display: none;
-  }
-
-  .teaching-table,
-  .teaching-table tbody,
-  .teaching-table tr,
-  .teaching-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .teaching-table tr {
-    padding: 0.9rem 0;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .teaching-table td {
-    padding: 0.1rem 0;
-    border-bottom: none;
-  }
-
-  .teaching-table td[data-label="Professor"]::before {
-    content: "Professor: ";
-    color: #666;
-  }
+  margin: 0;
+  line-height: 1.5;
 }
 
 /* Research experience */

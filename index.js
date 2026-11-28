@@ -6,7 +6,7 @@ import {
   researchExperience,
   teaching,
   teachingIntro,
-} from "./user-data/data.js";
+} from "./user-data/data.js?v=20261128b";
 
 function populateBio(items, id) {
   const el = document.getElementById(id);
@@ -244,53 +244,30 @@ function populateTeachingSection(items, intro) {
     introEl.textContent = intro;
     container.appendChild(introEl);
   }
-  if (!items || !items.length) return;
-
-  const columns = [
-    { key: "course", label: "Course" },
-    { key: "professor", label: "Professor" },
-    { key: "terms", label: "Terms" },
-  ];
-  const table = document.createElement("table");
-  table.className = "teaching-table";
-
-  const thead = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  columns.forEach(({ label }) => {
-    const th = document.createElement("th");
-    th.scope = "col";
-    th.textContent = label;
-    headRow.appendChild(th);
+  (items || []).forEach((item) => {
+    const { course, professor, terms } = item;
+    const entry = document.createElement("article");
+    entry.className = "teaching-entry";
+    if (course) {
+      const courseEl = document.createElement("h3");
+      courseEl.className = "teaching-entry__course";
+      courseEl.textContent = course;
+      entry.appendChild(courseEl);
+    }
+    if (professor) {
+      const profEl = document.createElement("p");
+      profEl.className = "teaching-entry__professor";
+      profEl.textContent = `Teaching Assistant for ${professor}`;
+      entry.appendChild(profEl);
+    }
+    if (terms) {
+      const termsEl = document.createElement("p");
+      termsEl.className = "teaching-entry__terms";
+      termsEl.textContent = terms;
+      entry.appendChild(termsEl);
+    }
+    container.appendChild(entry);
   });
-  thead.appendChild(headRow);
-  table.appendChild(thead);
-
-  const tbody = document.createElement("tbody");
-  items.forEach((item) => {
-    const row = document.createElement("tr");
-    columns.forEach(({ key, label }) => {
-      const td = document.createElement("td");
-      td.setAttribute("data-label", label);
-      if (key === "course") {
-        const name = document.createElement("span");
-        name.className = "teaching-table__course";
-        name.textContent = item.course || "";
-        td.appendChild(name);
-        if (item.level) {
-          const level = document.createElement("span");
-          level.className = "teaching-table__level";
-          level.textContent = item.level;
-          td.appendChild(level);
-        }
-      } else {
-        td.textContent = item[key] || "";
-      }
-      row.appendChild(td);
-    });
-    tbody.appendChild(row);
-  });
-  table.appendChild(tbody);
-  container.appendChild(table);
 }
 
 function ensureCopyNotificationEl() {
