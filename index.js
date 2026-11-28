@@ -5,6 +5,7 @@ import {
   publications,
   researchExperience,
   teaching,
+  teachingIntro,
 } from "./user-data/data.js";
 
 function populateBio(items, id) {
@@ -234,33 +235,62 @@ function populateEventsSection(items) {
   });
 }
 
-function populateTeachingSection(items) {
+function populateTeachingSection(items, intro) {
   const container = document.getElementById("teaching-list");
   if (!container) return;
-  (items || []).forEach((item) => {
-    const { title, date, text } = item;
-    const entry = document.createElement("article");
-    entry.className = "teaching-entry";
-    if (title) {
-      const titleEl = document.createElement("p");
-      titleEl.className = "teaching-entry__title";
-      titleEl.textContent = title;
-      entry.appendChild(titleEl);
-    }
-    if (date) {
-      const dateEl = document.createElement("p");
-      dateEl.className = "teaching-entry__date";
-      dateEl.textContent = date;
-      entry.appendChild(dateEl);
-    }
-    if (text) {
-      const textEl = document.createElement("p");
-      textEl.className = "teaching-entry__text";
-      textEl.innerHTML = text;
-      entry.appendChild(textEl);
-    }
-    container.appendChild(entry);
+  if (intro) {
+    const introEl = document.createElement("p");
+    introEl.className = "teaching-intro";
+    introEl.textContent = intro;
+    container.appendChild(introEl);
+  }
+  if (!items || !items.length) return;
+
+  const columns = [
+    { key: "course", label: "Course" },
+    { key: "professor", label: "Professor" },
+    { key: "terms", label: "Terms" },
+  ];
+  const table = document.createElement("table");
+  table.className = "teaching-table";
+
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  columns.forEach(({ label }) => {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = label;
+    headRow.appendChild(th);
   });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  items.forEach((item) => {
+    const row = document.createElement("tr");
+    columns.forEach(({ key, label }) => {
+      const td = document.createElement("td");
+      td.setAttribute("data-label", label);
+      if (key === "course") {
+        const name = document.createElement("span");
+        name.className = "teaching-table__course";
+        name.textContent = item.course || "";
+        td.appendChild(name);
+        if (item.level) {
+          const level = document.createElement("span");
+          level.className = "teaching-table__level";
+          level.textContent = item.level;
+          td.appendChild(level);
+        }
+      } else {
+        td.textContent = item[key] || "";
+      }
+      row.appendChild(td);
+    });
+    tbody.appendChild(row);
+  });
+  table.appendChild(tbody);
+  container.appendChild(table);
 }
 
 function ensureCopyNotificationEl() {
@@ -380,7 +410,7 @@ populatePublicationsSection(publications);
 populateResearchExperienceSection(researchExperience);
 populateNewsSection(news);
 populateEventsSection(events);
-populateTeachingSection(teaching);
+populateTeachingSection(teaching, teachingIntro);
 
 // Tab switching
 document.querySelectorAll("[data-tab]").forEach((el) => {

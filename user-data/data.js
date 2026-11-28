@@ -69,48 +69,52 @@ export const researchExperience = [
   },
 ];
 
-// Teaching: title (class name), date, text (description)
+// Teaching intro: the sentence shown above the table.
+export const teachingIntro =
+  "I have worked as a Teaching Assistant at Universidad de Chile in the following courses:";
+
+// Teaching: course, level (Graduate / MBA / Undergraduate), professor, terms.
 export const teaching = [
   {
-    title: "Graduate Microeconomics - Teaching Assistant",
-    date: "Spring 2024/2025, Spring 2025/2026",
-    text: "<strong>Graduate</strong> course at <strong>Universidad de Chile</strong>. \
-    Teaching assistant to Professor Juan Escobar.",
+    course: "Graduate Microeconomics",
+    level: "Graduate",
+    professor: "Juan Escobar",
+    terms: "Spring 2024/2025, Spring 2025/2026",
   },
   {
-    title: "Graduate Econometrics - Teaching Assistant",
-    date: "Spring 2024/2025",
-    text: "<strong>Graduate</strong> course at <strong>Universidad de Chile</strong>. \
-    Teaching assistant to Professor Alejandro Corvalan.",
+    course: "Graduate Econometrics",
+    level: "Graduate",
+    professor: "Alejandro Corvalan",
+    terms: "Spring 2024/2025",
   },
   {
-    title: "Graduate Macroeconomics - Teaching Assistant",
-    date: "Spring 2023/2024, Fall 2024/2025",
-    text: "<strong>Graduate</strong> course at <strong>Universidad de Chile</strong>. \
-    Teaching assistant to Professors J. Ledezma and C. Lizama.",
+    course: "Graduate Macroeconomics",
+    level: "Graduate",
+    professor: "J. Ledezma and C. Lizama",
+    terms: "Spring 2023/2024, Fall 2024/2025",
   },
   {
-    title: "Economics for MBA Students - Teaching Assistant",
-    date: "Spring 2024/2025",
-    text: "<strong>MBA</strong> course at <strong>Universidad de Chile</strong>. \
-    Teaching assistant to Professor Juan Escobar.",
+    course: "Economics for MBA Students",
+    level: "MBA",
+    professor: "Juan Escobar",
+    terms: "Spring 2024/2025",
   },
   {
-    title: "Game Theory - Teaching Assistant",
-    date: "Fall 2024/2025",
-    text: "<strong>Graduate</strong> course at <strong>Universidad de Chile</strong>. \
-    Teaching assistant to Professor Juan Escobar.",
+    course: "Game Theory",
+    level: "Graduate",
+    professor: "Juan Escobar",
+    terms: "Fall 2024/2025",
   },
   {
-    title: "Macroeconomics - Teaching Assistant",
-    date: "Fall 2023/2024",
-    text: "<strong>Undergraduate</strong> course at <strong>Universidad de Chile</strong>. \
-    Teaching assistant to Professor Raphael Bergoeing.",
+    course: "Macroeconomics",
+    level: "Undergraduate",
+    professor: "Raphael Bergoeing",
+    terms: "Fall 2023/2024",
   },
   {
-    title: "Economics - Teaching Assistant",
-    date: "Fall 2023/2024",
-    text: "<strong>Undergraduate</strong> course at <strong>Universidad de Chile</strong>. \
-    Teaching assistant to Professor Juan Escobar.",
+    course: "Economics",
+    level: "Undergraduate",
+    professor: "Juan Escobar",
+    terms: "Fall 2023/2024",
   },
 ];
