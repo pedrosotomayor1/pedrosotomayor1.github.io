@@ -72,6 +72,18 @@ a:hover {
   display: block;
 }
 
+/* HOME shows every section, one after the other */
+.site-main.is-home .tab-panel {
+  display: block;
+}
+
+.site-main.is-home #panel-research,
+.site-main.is-home #panel-teaching {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ddd;
+}
+
 /* Home tab */
 .home-hero {
   width: 100vw;

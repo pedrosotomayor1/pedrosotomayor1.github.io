@@ -7,7 +7,7 @@ import {
   teaching,
   teachingIntro,
   me,
-} from "./user-data/data.js?v=20261128f";
+} from "./user-data/data.js?v=20261128h";
 
 function populateBio(items, id) {
   const el = document.getElementById(id);
@@ -432,6 +432,9 @@ document.querySelectorAll("[data-tab]").forEach((el) => {
     const panel = document.getElementById(`panel-${tab}`);
     if (link) link.classList.add("active");
     if (panel) panel.classList.add("active");
+    // On HOME, the Research and Teaching sections are also shown below the main part
+    const main = document.querySelector(".site-main");
+    if (main) main.classList.toggle("is-home", tab === "home");
     window.scrollTo(0, 0);
   });
 });
