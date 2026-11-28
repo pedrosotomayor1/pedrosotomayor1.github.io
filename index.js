@@ -7,7 +7,7 @@ import {
   teaching,
   teachingIntro,
   me,
-} from "./user-data/data.js?v=20261128h";
+} from "./user-data/data.js?v=20261128j";
 
 function populateBio(items, id) {
   const el = document.getElementById(id);
@@ -275,30 +275,39 @@ function populateTeachingSection(items, intro) {
     introEl.textContent = intro;
     container.appendChild(introEl);
   }
-  (items || []).forEach((item) => {
+  if (!items || !items.length) return;
+
+  // Same layout as Research Experience: terms on the left; course and professor on the right
+  const list = document.createElement("div");
+  list.className = "research-experience-list";
+  items.forEach((item) => {
     const { course, professor, terms } = item;
     const entry = document.createElement("article");
-    entry.className = "teaching-entry";
+    entry.className = "experience-entry";
+
+    const dateEl = document.createElement("p");
+    dateEl.className = "experience-entry__date";
+    dateEl.textContent = terms || "";
+    entry.appendChild(dateEl);
+
+    const body = document.createElement("div");
+    body.className = "experience-entry__body";
     if (course) {
       const courseEl = document.createElement("h3");
-      courseEl.className = "teaching-entry__course";
+      courseEl.className = "experience-entry__title";
       courseEl.textContent = course;
-      entry.appendChild(courseEl);
+      body.appendChild(courseEl);
     }
     if (professor) {
       const profEl = document.createElement("p");
-      profEl.className = "teaching-entry__professor";
+      profEl.className = "experience-entry__institution";
       profEl.textContent = `Teaching Assistant for ${professor}`;
-      entry.appendChild(profEl);
+      body.appendChild(profEl);
     }
-    if (terms) {
-      const termsEl = document.createElement("p");
-      termsEl.className = "teaching-entry__terms";
-      termsEl.textContent = terms;
-      entry.appendChild(termsEl);
-    }
-    container.appendChild(entry);
+    entry.appendChild(body);
+    list.appendChild(entry);
   });
+  container.appendChild(list);
 }
 
 function ensureCopyNotificationEl() {

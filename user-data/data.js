@@ -74,7 +74,7 @@ export const researchExperience = [
     title: "Research Assistant",
     institution: "Alejandro Corvalán, Universidad de Chile (MIPP)",
     description:
-      "RA in a Political Economy paper that studies the historical composition of the United States and Chilean congresses.",
+      "Political Economy paper that studies the historical composition of the United States and Chilean congresses.",
   },
   {
     date: "Dec. 2023 - Jun. 2024",

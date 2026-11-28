@@ -368,38 +368,8 @@ a:hover {
 .teaching-intro {
   font-size: 1rem;
   color: #333;
-  margin: 0 0 2rem;
+  margin: 0 0 1.25rem;
   line-height: 1.55;
-}
-
-.teaching-entry {
-  margin: 0 0 1.9rem;
-}
-
-.teaching-entry:last-child {
-  margin-bottom: 0;
-}
-
-.teaching-entry__course {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #111;
-  margin: 0 0 0.3rem;
-  line-height: 1.35;
-}
-
-.teaching-entry__professor {
-  font-size: 1rem;
-  color: #333;
-  margin: 0 0 0.15rem;
-  line-height: 1.5;
-}
-
-.teaching-entry__terms {
-  font-size: 0.95rem;
-  color: #666;
-  margin: 0;
-  line-height: 1.5;
 }
 
 /* Research experience: date on the left; title, institution and description on the right */
@@ -917,4 +887,9 @@ a:hover {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
+}
+
+/* Last line of an entry has no extra space below it */
+.experience-entry__body > :last-child {
+  margin-bottom: 0;
 }
