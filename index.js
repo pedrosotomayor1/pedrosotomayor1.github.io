@@ -6,7 +6,8 @@ import {
   researchExperience,
   teaching,
   teachingIntro,
-} from "./user-data/data.js?v=20261128b";
+  me,
+} from "./user-data/data.js?v=20261128e";
 
 function populateBio(items, id) {
   const el = document.getElementById(id);
@@ -18,96 +19,117 @@ function populateBio(items, id) {
   });
 }
 
+function formatCoauthors(authors) {
+  const others = (authors || []).filter((name) => name !== me);
+  if (!others.length) return "";
+  if (others.length === 1) return `with ${others[0]}`;
+  return `with ${others.slice(0, -1).join(", ")} and ${others[others.length - 1]}`;
+}
+
 function renderPublicationEntries(container, items) {
   if (!container || !items.length) return;
   items.forEach((item) => {
-    const { authors, year, title, status, description, links, tags, citation, pdf } = item;
+    const { authors, title, status, description, links, citation, pdf, image, abstract } = item;
     const entry = document.createElement("article");
-    entry.className = "pub-entry";
+    entry.className = "pub-card";
 
-    const authorsEl = document.createElement("p");
-    authorsEl.className = "pub-entry__authors";
-    if (authors && authors.length) {
-      const span = document.createElement("span");
-      span.textContent =
-        authors.length === 1
-          ? `${authors[0]} (${year}).`
-          : `${authors.join(", ")} (${year}).`;
-      authorsEl.appendChild(span);
-    } else if (year) {
-      authorsEl.textContent = `(${year}).`;
+    // Left column: thumbnail (kept as an empty column when there is no image, so titles line up)
+    const figure = document.createElement("div");
+    figure.className = "pub-card__figure";
+    if (image) {
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = `Figure from: ${title}`;
+      img.loading = "lazy";
+      if (pdf) {
+        const imgLink = document.createElement("a");
+        imgLink.href = pdf;
+        imgLink.target = "_blank";
+        imgLink.rel = "noopener";
+        imgLink.appendChild(img);
+        figure.appendChild(imgLink);
+      } else {
+        figure.appendChild(img);
+      }
+    } else {
+      figure.classList.add("pub-card__figure--empty");
     }
-    entry.appendChild(authorsEl);
+    entry.appendChild(figure);
 
-    const titleWrap = document.createElement("p");
-    titleWrap.className = "pub-entry__title-wrap";
-    const titleSpan = document.createElement("span");
-    titleSpan.className = "pub-entry__title";
+    const body = document.createElement("div");
+    body.className = "pub-card__body";
+
+    const titleEl = document.createElement("h3");
+    titleEl.className = "pub-card__title";
     if (pdf) {
-      // Title opens the paper in a new tab
       const titleLink = document.createElement("a");
       titleLink.href = pdf;
       titleLink.target = "_blank";
       titleLink.rel = "noopener";
-      titleLink.className = "pub-entry__title-link";
       titleLink.textContent = title;
-      titleSpan.appendChild(titleLink);
-      titleSpan.appendChild(document.createTextNode(status ? " " : "."));
+      titleEl.appendChild(titleLink);
     } else {
-      titleSpan.textContent = title + (status ? " " : ".");
+      titleEl.textContent = title;
     }
-    titleWrap.appendChild(titleSpan);
-    if (status) {
-      const statusSpan = document.createElement("span");
-      statusSpan.className = "pub-entry__status";
-      statusSpan.textContent = `(${status}).`;
-      titleWrap.appendChild(statusSpan);
-    }
-    entry.appendChild(titleWrap);
+    body.appendChild(titleEl);
 
-    if (description) {
-      const descriptionEl = document.createElement("p");
-      descriptionEl.className = "pub-entry__description";
-      descriptionEl.textContent = description;
-      entry.appendChild(descriptionEl);
+    const coauthors = formatCoauthors(authors);
+    if (coauthors) {
+      const authorsEl = document.createElement("p");
+      authorsEl.className = "pub-card__authors";
+      authorsEl.textContent = coauthors;
+      body.appendChild(authorsEl);
+    }
+
+    if (status) {
+      const statusEl = document.createElement("p");
+      statusEl.className = "pub-card__status";
+      statusEl.textContent = status;
+      body.appendChild(statusEl);
     }
 
     const hasCitation = citation && (citation.heading || (citation.refs && citation.refs.length));
-    if ((links && links.length) || hasCitation) {
+    if (pdf || (links && links.length) || hasCitation) {
       const ul = document.createElement("ul");
-      ul.className = "pub-entry__links";
-      if (links && links.length) {
-        links.forEach(({ label, url }) => {
-          const li = document.createElement("li");
-          const a = document.createElement("a");
-          a.href = url;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.textContent = label;
-          li.appendChild(a);
-          ul.appendChild(li);
-        });
-      }
+      ul.className = "pub-card__links";
+      const addLink = (label, url) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = label;
+        li.appendChild(a);
+        ul.appendChild(li);
+      };
+      if (pdf) addLink("PDF", pdf);
+      (links || []).forEach(({ label, url }) => addLink(label, url));
       if (hasCitation) {
         const li = document.createElement("li");
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pub-entry__citation-btn";
         btn.textContent = "Citation";
         btn.addEventListener("click", () => openCitationModal(citation));
         li.appendChild(btn);
         ul.appendChild(li);
       }
-      entry.appendChild(ul);
+      body.appendChild(ul);
     }
 
-    if (tags && tags.length) {
-      const tagsEl = document.createElement("p");
-      tagsEl.className = "pub-entry__tags";
-      tagsEl.textContent = tags.join(", ");
-      entry.appendChild(tagsEl);
+    const abstractText = abstract || description;
+    if (abstractText) {
+      const details = document.createElement("details");
+      details.className = "pub-card__abstract";
+      const summary = document.createElement("summary");
+      summary.textContent = "Abstract";
+      details.appendChild(summary);
+      const text = document.createElement("p");
+      text.textContent = abstractText;
+      details.appendChild(text);
+      body.appendChild(details);
     }
 
+    entry.appendChild(body);
     container.appendChild(entry);
   });
 }
