@@ -7,7 +7,7 @@ import {
   teaching,
   teachingIntro,
   me,
-} from "./user-data/data.js?v=20261128e";
+} from "./user-data/data.js?v=20261128f";
 
 function populateBio(items, id) {
   const el = document.getElementById(id);
@@ -157,42 +157,51 @@ function populateResearchExperienceSection(items) {
 
   section.style.display = "";
   items.forEach((item) => {
-    const { institution, date, title, details } = item;
+    const { institution, date, title, description, items: listItems } = item;
     const entry = document.createElement("article");
-    entry.className = "research-experience-entry";
+    entry.className = "experience-entry";
+
+    const dateEl = document.createElement("p");
+    dateEl.className = "experience-entry__date";
+    dateEl.textContent = date || "";
+    entry.appendChild(dateEl);
+
+    const body = document.createElement("div");
+    body.className = "experience-entry__body";
+
+    if (title) {
+      const titleEl = document.createElement("h3");
+      titleEl.className = "experience-entry__title";
+      titleEl.textContent = title;
+      body.appendChild(titleEl);
+    }
 
     if (institution) {
       const institutionEl = document.createElement("p");
-      institutionEl.className = "research-experience-entry__institution";
+      institutionEl.className = "experience-entry__institution";
       institutionEl.textContent = institution;
-      entry.appendChild(institutionEl);
+      body.appendChild(institutionEl);
     }
 
-    if (date) {
-      const dateEl = document.createElement("p");
-      dateEl.className = "research-experience-entry__date";
-      dateEl.textContent = date;
-      entry.appendChild(dateEl);
+    if (description) {
+      const descriptionEl = document.createElement("p");
+      descriptionEl.className = "experience-entry__description";
+      descriptionEl.textContent = description;
+      body.appendChild(descriptionEl);
     }
 
-    if (title) {
-      const titleEl = document.createElement("p");
-      titleEl.className = "research-experience-entry__title";
-      titleEl.textContent = title;
-      entry.appendChild(titleEl);
-    }
-
-    if (details && details.length) {
-      const detailsList = document.createElement("ul");
-      detailsList.className = "research-experience-entry__details";
-      details.forEach((detail) => {
-        const detailEl = document.createElement("li");
-        detailEl.textContent = detail;
-        detailsList.appendChild(detailEl);
+    if (listItems && listItems.length) {
+      const list = document.createElement("ol");
+      list.className = "experience-entry__items";
+      listItems.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        list.appendChild(li);
       });
-      entry.appendChild(detailsList);
+      body.appendChild(list);
     }
 
+    entry.appendChild(body);
     container.appendChild(entry);
   });
 }

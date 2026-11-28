@@ -50,31 +50,42 @@ export const publications = [
   },
 ];
 
-// Research experience: institution, date, title, and bullet points.
+// Research experience: date, title, institution (bold line), description (paragraph), optional items (numbered list).
 export const researchExperience = [
   {
-    institution: "Stanford University (GSB)",
     date: "Jul. 2025 - Present",
     title: "Research Fellow (Pre-Doc)",
-    details: [
-      "Faculty Mentor: Professor Claudia Allende Santa Cruz.",
+    institution: "Stanford University, Graduate School of Business",
+    description: "Faculty Mentor: Professor Claudia Allende Santa Cruz. I work on two teams:",
+    items: [
+      "A paper measuring the Value of Data in Decision-Making with Claudia Allende (Stanford GSB), Nikhil Agarwal (MIT), Mert Demirer (MIT), and Tobias Salz (MIT).",
+      "A Labor IO paper with Claudia Allende (Stanford GSB), Nina Roussille (MIT), and Sofía Valdivia (Duke).",
     ],
   },
   {
-    institution: "Universidad de Chile (MIPP)",
-    date: "Aug. 2024 - Present",
+    date: "Aug. 2024 - Dec. 2025",
     title: "Research Assistant",
-    details: [
-      "Research Assistant to Professor Juan Escobar (Mechanism Design, Game Theory).",
-      "Research Assistant to Professor Alejandro Corvalan (Political Economy).",
-      "Research Assistant to Professor Marcela Valenzuela (Financial Economics).",
-    ],
+    institution: "Juan Escobar, Universidad de Chile (MIPP)",
+    description:
+      "Mechanism design project that asks how to allocate housing when budget constraints prevent agents from revealing their valuations.",
   },
   {
-    institution: "MICS LAB, Universite Paris-Saclay",
+    date: "Aug. 2024 - Dec. 2025",
+    title: "Research Assistant",
+    institution: "Alejandro Corvalán, Universidad de Chile (MIPP)",
+    description:
+      "RA in a Political Economy paper that studies the historical composition of the United States and Chilean congresses.",
+  },
+  {
+    date: "Dec. 2023 - Jun. 2024",
+    title: "Economist Intern",
+    institution: "Central Bank of Chile, International Analysis Unit of the Monetary Policy Division",
+    description: "Worked on the development of a Financial Markets Indicator using NLP.",
+  },
+  {
     date: "Oct. 2020 - Jul. 2022",
     title: "Research Project on Microstructure of Financial Markets",
-    details: [],
+    institution: "MICS LAB, Universite Paris-Saclay",
   },
 ];
 
@@ -93,7 +104,7 @@ export const teaching = [
   {
     course: "Graduate Econometrics",
     level: "Graduate",
-    professor: "Professor Alejandro Corvalan",
+    professor: "Professor Alejandro Corvalán",
     terms: "Spring 2024/2025",
   },
   {
