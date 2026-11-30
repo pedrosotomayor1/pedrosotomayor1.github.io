@@ -58,7 +58,7 @@ export const researchExperience = [
     institution: "Stanford University, Graduate School of Business",
     description: "Faculty Mentor: Professor Claudia Allende Santa Cruz. I work on two teams:",
     items: [
-      "A paper measuring the Value of Data in Decision-Making with Claudia Allende (Stanford GSB), Nikhil Agarwal (MIT), Mert Demirer (MIT), and Tobias Salz (MIT).",
+      "A paper measuring the Value of Data in Firm Decision-Making with Claudia Allende (Stanford GSB), Nikhil Agarwal (MIT), Mert Demirer (MIT), and Tobias Salz (MIT).",
       "A paper in Labor Industrial Organization with Claudia Allende (Stanford GSB), Nina Roussille (MIT), and Sofía Valdivia (Duke).",
     ],
   },
